@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JBH7KPGDZ2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-JBH7KPGDZ2');
+</script>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@500;700;900&amp;family=Geist+Mono:wght@400;500;600&amp;family=Urbanist:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&amp;display=swap"/>
+<title>Submit an Idea | Lenana Alumni × Onurik Studio</title>
+<meta name="description" content="Lenana alumni: share a sustainable system that could change lives in our community. Alumni vote, and Onurik Studio builds the two most supported ideas for free."/>
+<meta name="robots" content="index, follow, max-image-preview:large"/>
+<link rel="canonical" href="https://www.onurik.space/ideas"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="Onurik"/>
+<meta property="og:locale" content="en_KE"/>
+<meta property="og:title" content="Submit an Idea | Lenana Alumni × Onurik Studio"/>
+<meta property="og:description" content="Your idea. Built for free. Share a sustainable system for our community — alumni vote, and Onurik builds the two most supported ideas at no cost."/>
+<meta property="og:url" content="https://www.onurik.space/ideas"/>
+<meta property="og:image" content="https://www.onurik.space/brand/og-ideas.jpg"/>
+<meta property="og:image:secure_url" content="https://www.onurik.space/brand/og-ideas.jpg"/>
+<meta property="og:image:type" content="image/jpeg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="Your idea. Built for free. Lenana Alumni × Onurik Studio"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Submit an Idea | Lenana Alumni × Onurik Studio"/>
+<meta name="twitter:description" content="Your idea. Built for free. Share a sustainable system for our community — alumni vote, and Onurik builds the two most supported ideas at no cost."/>
+<meta name="twitter:image" content="https://www.onurik.space/brand/og-ideas.jpg"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.onurik.space/ideas#page","url":"https://www.onurik.space/ideas","name":"Submit an Idea | Lenana Alumni × Onurik Studio","description":"Lenana alumni submit ideas for sustainable systems that help the community. Alumni vote, and Onurik Studio builds the two most supported ideas for free.","isPartOf":{"@id":"https://www.onurik.space/#website"},"about":{"@id":"https://www.onurik.space/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.onurik.space/"},{"@type":"ListItem","position":2,"name":"Submit an Idea","item":"https://www.onurik.space/ideas"}]}]}</script>
+<link rel="icon" type="image/png" href="/brand/onurik-logo-512.png"/>
+<meta name="theme-color" content="#0A0A0B"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="styles/animations.css"/>
+<link rel="stylesheet" href="styles/brand.css"/>
+<style>
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  #site-nav-drawer { transform: translateX(100%); transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+  #site-nav-drawer.open { transform: translateX(0); }
+  .site-nav-overlay.open { opacity: 1 !important; pointer-events: auto !important; }
+
+  .ideas-hero__title { font-size: clamp(2.9rem, 12vw, 6.4rem); line-height: .96; letter-spacing: -0.045em; }
+
+  /* Steps: Submit → Vote → Build */
+  .ideas-steps { display: grid; gap: .75rem; list-style: none; margin: 0; padding: 0; counter-reset: idea-step; }
+  .ideas-step { display: flex; align-items: flex-start; gap: .9rem; padding: .95rem 1rem; border: 1px solid rgba(242, 239, 235, 0.12); border-radius: 1rem; background: rgba(255, 255, 255, 0.03); }
+  .ideas-step__num { display: grid; width: 2.25rem; height: 2.25rem; flex-shrink: 0; place-items: center; border-radius: 999px; background: rgba(255, 90, 31, 0.14); color: #FF7A3D; font: 600 .8rem/1 "Geist Mono", ui-monospace, monospace; }
+  .ideas-step__title { font-weight: 600; font-size: 1.05rem; line-height: 1.25; color: #F2EFEB; }
+  .ideas-step__text { margin-top: .15rem; font-size: .95rem; line-height: 1.45; color: rgba(242, 239, 235, 0.62); }
+  @media (min-width: 640px) {
+    .ideas-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .ideas-step { flex-direction: column; }
+  }
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    .ideas-steps { grid-template-columns: 1fr; }
+    .ideas-step { flex-direction: row; }
+  }
+
+  /* Fields: brand shape over the Tailwind forms plugin reset; 16px text avoids iOS zoom */
+  #ideas-form .ob-field {
+    border: 1px solid rgba(242, 239, 235, 0.16); border-radius: .9rem; background: rgba(255, 255, 255, 0.04);
+    color: #F2EFEB; min-height: 3.25rem; padding: .9rem 1rem; font: 500 1rem/1.4 "Urbanist", system-ui, sans-serif; box-shadow: none;
+    transition: border-color .2s ease, box-shadow .25s ease, background-color .2s ease;
+  }
+  #ideas-form .ob-field:hover { border-color: rgba(242, 239, 235, 0.28); }
+  #ideas-form .ob-field:focus { outline: none; border-color: #FF5A1F; background: rgba(255, 90, 31, 0.05); box-shadow: 0 0 0 4px rgba(255, 90, 31, 0.18); }
+  #ideas-form .ob-field::placeholder { color: rgba(242, 239, 235, 0.4); }
+  #ideas-form textarea.ob-field { min-height: 9.5rem; resize: vertical; }
+  #ideas-form .ob-field[aria-invalid="true"] { border-color: #FF7A6B; background: rgba(255, 122, 107, 0.06); }
+  #ideas-form .ob-field[aria-invalid="true"]:focus { box-shadow: 0 0 0 4px rgba(255, 122, 107, 0.2); }
+
+  .ideas-label { display: block; font-weight: 600; font-size: 1rem; line-height: 1.3; color: #F2EFEB; }
+  .ideas-hint { font-size: .9rem; line-height: 1.4; color: rgba(242, 239, 235, 0.6); }
+  .ideas-error { display: flex; align-items: flex-start; gap: .4rem; font-size: .92rem; font-weight: 600; line-height: 1.35; color: #FF9A8D; }
+  .ideas-error[hidden] { display: none; }
+  .ideas-count { font: 500 .78rem/1 "Geist Mono", ui-monospace, monospace; color: rgba(242, 239, 235, 0.55); white-space: nowrap; }
+  .ideas-count.is-over { color: #FF9A8D; }
+
+  /* Honeypot: off-screen for people, still present for bots */
+  .ideas-trap { position: absolute !important; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+
+  #ideas-form .ideas-submit { min-height: 3.5rem; width: 100%; font-size: 1.05rem; }
+  #ideas-form .ideas-submit[disabled] { opacity: .65; cursor: progress; transform: none; }
+
+  .ideas-alert { border: 1px solid rgba(255, 122, 107, 0.6); border-radius: .9rem; background: rgba(240, 76, 30, 0.1); padding: .9rem 1rem; }
+  .ideas-alert[hidden] { display: none; }
+  #ideas-form[hidden], #ideas-thanks[hidden] { display: none; }
+  #ideas-thanks:focus { outline: none; }
+</style>
+<link rel="stylesheet" href="/styles/tailwind.css"/>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md overflow-x-hidden">
+<!-- TopNavBar -->
+<nav class="ob-nav fixed top-0 w-full z-50 flex items-center gap-6 px-5 sm:px-8 md:px-12 h-[4.5rem]">
+<a href="/" class="ob-nav__logo" aria-label="Onurik home"><img src="/brand/onurik-logo.svg" alt="" class="ob-logo" width="143" height="100"/></a>
+<button type="button" class="md:hidden ml-auto inline-flex items-center justify-center rounded-full w-11 h-11 border border-white/15 bg-white/5 text-cream backdrop-blur" aria-expanded="false" aria-controls="site-nav-drawer" id="site-mobile-menu-btn">
+<span class="material-symbols-outlined text-2xl" aria-hidden="true">menu</span>
+<span class="sr-only">Open menu</span>
+</button>
+<div class="ml-auto hidden md:flex items-center gap-9">
+<a href="/works" class="ob-nav__link">Works</a>
+<a href="/about" class="ob-nav__link">About</a>
+<a href="/shop" class="ob-nav__link">Shop</a>
+<a href="/contact" class="ob-nav__cta" data-ob-magnet="0.3">Contact <span class="material-symbols-outlined text-base" aria-hidden="true">north_east</span></a>
+</div>
+</nav>
+<div class="site-nav-overlay fixed inset-0 z-40 md:hidden opacity-0 pointer-events-none bg-ink/70 backdrop-blur-sm transition-opacity duration-300" aria-hidden="true"></div>
+<nav id="site-nav-drawer" class="ob-drawer ob-grain fixed top-0 right-0 z-50 h-full w-[min(100vw,20rem)] md:hidden pt-24 px-8 flex flex-col gap-5 shadow-2xl" aria-hidden="true" aria-label="Mobile">
+<a href="/works" class="ob-drawer__link">Works</a>
+<a href="/about" class="ob-drawer__link">About</a>
+<a href="/shop" class="ob-drawer__link">Shop</a>
+<a href="/contact" class="ob-drawer__link">Contact</a>
+<a href="/contact" class="ob-btn ob-btn--red mt-6 self-start">Enquire <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+<p class="ob-marker mt-auto mb-10 text-xl">design · build · question</p>
+</nav>
+<script>
+(function () {
+  var btn = document.getElementById("site-mobile-menu-btn");
+  var drawer = document.getElementById("site-nav-drawer");
+  var overlay = document.querySelector(".site-nav-overlay");
+  if (!btn || !drawer || !overlay) return;
+  function setOpen(open) {
+    drawer.classList.toggle("open", open);
+    drawer.setAttribute("aria-hidden", open ? "false" : "true");
+    overlay.classList.toggle("open", open);
+    overlay.setAttribute("aria-hidden", open ? "false" : "true");
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    document.documentElement.style.overflow = open ? "hidden" : "";
+  }
+  btn.addEventListener("click", function () {
+    setOpen(!drawer.classList.contains("open"));
+  });
+  overlay.addEventListener("click", function () {
+    setOpen(false);
+  });
+  drawer.querySelectorAll("a").forEach(function (link) {
+    link.addEventListener("click", function () {
+      setOpen(false);
+    });
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") setOpen(false);
+  });
+})();
+</script>
+<main class="ob-bg-tomato ob-grain relative flex-grow overflow-hidden pt-[4.5rem]">
+<div class="absolute inset-0 ob-lines" aria-hidden="true"></div>
+<div class="pointer-events-none absolute -right-32 top-1/3 h-[34rem] w-[34rem] rounded-full bg-mustard/15 blur-[130px]" aria-hidden="true"></div>
+
+<div class="relative z-[2] mx-auto grid max-w-[1440px] gap-10 px-5 pb-24 pt-8 sm:px-8 md:px-12 lg:grid-cols-12 lg:gap-10 lg:pt-12">
+<!-- Intro -->
+<div class="lg:col-span-6">
+<p class="ob-eyebrow text-mustard">Lenana Alumni × Onurik Studio</p>
+<h1 class="ideas-hero__title ob-display mt-5 text-cream">Your idea. <span class="text-mustard">Built for free.</span></h1>
+<p class="mt-6 max-w-xl text-lg leading-relaxed text-cream/70">Share a sustainable system that could change lives in our community. Alumni vote, and Onurik builds the two most supported ideas at no cost.</p>
+
+<ol class="ideas-steps mt-8" aria-label="How it works">
+<li class="ideas-step">
+<span class="ideas-step__num" aria-hidden="true">01</span>
+<div><p class="ideas-step__title">Submit</p><p class="ideas-step__text">Tell us the system and the problem it solves.</p></div>
+</li>
+<li class="ideas-step">
+<span class="ideas-step__num" aria-hidden="true">02</span>
+<div><p class="ideas-step__title">Vote</p><p class="ideas-step__text">Alumni back the ideas they believe in.</p></div>
+</li>
+<li class="ideas-step">
+<span class="ideas-step__num" aria-hidden="true">03</span>
+<div><p class="ideas-step__title">Build</p><p class="ideas-step__text">Onurik builds the top two for free, then partners to scale.</p></div>
+</li>
+</ol>
+</div>
+
+<!-- Form -->
+<div class="lg:col-span-6 xl:col-span-5 xl:col-start-8">
+<div class="ob-sticker overflow-hidden text-cream">
+<div class="flex items-center gap-3 border-b border-white/10 px-5 py-3.5">
+<span class="ob-chrome" aria-hidden="true"><span></span><span></span><span></span></span>
+<span class="h-2 flex-1 rounded-full bg-white/[0.06]" aria-hidden="true"></span>
+<span class="ob-eyebrow text-mustard">new idea</span>
+</div>
+
+<form id="ideas-form" class="flex flex-col gap-6 p-5 sm:p-7 md:p-9" novalidate aria-labelledby="ideas-form-title">
+<div>
+<h2 id="ideas-form-title" class="text-2xl font-semibold tracking-tight text-cream">Submit your idea</h2>
+<p class="ideas-hint mt-1">All four fields are required. It takes about two minutes.</p>
+</div>
+
+<div class="flex flex-col gap-2">
+<label class="ideas-label" for="idea-name">Full name</label>
+<input class="ob-field" id="idea-name" name="name" type="text" autocomplete="name" autocapitalize="words" maxlength="120" required aria-required="true" aria-describedby="idea-name-error"/>
+<p class="ideas-error" id="idea-name-error" hidden></p>
+</div>
+
+<div class="flex flex-col gap-2">
+<label class="ideas-label" for="idea-contact">Email or phone</label>
+<p class="ideas-hint" id="idea-contact-hint">So we can follow up with you. We will not share it.</p>
+<input class="ob-field" id="idea-contact" name="contact" type="text" inputmode="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="160" required aria-required="true" aria-describedby="idea-contact-hint idea-contact-error"/>
+<p class="ideas-error" id="idea-contact-error" hidden></p>
+</div>
+
+<div class="flex flex-col gap-2">
+<div class="flex items-end justify-between gap-3">
+<label class="ideas-label" for="idea-system">System in mind</label>
+<span class="ideas-count" id="idea-system-count" aria-hidden="true">0 / 160</span>
+</div>
+<p class="ideas-hint" id="idea-system-hint">One line, e.g. “A water-point tracker for rural schools”.</p>
+<input class="ob-field" id="idea-system" name="system" type="text" maxlength="160" required aria-required="true" aria-describedby="idea-system-hint idea-system-error"/>
+<p class="ideas-error" id="idea-system-error" hidden></p>
+</div>
+
+<div class="flex flex-col gap-2">
+<div class="flex items-end justify-between gap-3">
+<label class="ideas-label" for="idea-problem">Problem it solves</label>
+<span class="ideas-count" id="idea-problem-count" aria-hidden="true">0 / 2000</span>
+</div>
+<p class="ideas-hint" id="idea-problem-hint">Who is affected, and what would change for them?</p>
+<textarea class="ob-field" id="idea-problem" name="problem" rows="6" maxlength="2000" required aria-required="true" aria-describedby="idea-problem-hint idea-problem-error"></textarea>
+<p class="ideas-error" id="idea-problem-error" hidden></p>
+</div>
+
+<!-- Leave this empty: it only exists to catch automated spam. -->
+<div class="ideas-trap" aria-hidden="true">
+<label for="idea-website">Website (leave this empty)</label>
+<input id="idea-website" name="website" type="text" tabindex="-1" autocomplete="off"/>
+</div>
+
+<div class="ideas-alert" id="ideas-form-alert" role="alert" hidden>
+<p class="flex items-start gap-2 text-[15px] font-semibold leading-snug text-cream"><span class="material-symbols-outlined shrink-0 text-xl text-tomato" aria-hidden="true">error_outline</span><span id="ideas-form-alert-text"></span></p>
+</div>
+
+<button class="ob-btn ideas-submit" type="submit" id="ideas-submit">
+<span id="ideas-submit-label">Submit my idea</span>
+<span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+</button>
+</form>
+
+<!-- Replaces the form after a successful submission -->
+<div id="ideas-thanks" class="p-6 sm:p-8 md:p-10" role="status" tabindex="-1" hidden>
+<span class="grid h-14 w-14 place-items-center rounded-full bg-mustard/15 text-mustard"><span class="material-symbols-outlined text-3xl" aria-hidden="true">check_circle</span></span>
+<h2 class="mt-5 text-3xl font-semibold tracking-tight text-cream">Thank you — your idea is in.</h2>
+<p class="mt-3 text-lg leading-relaxed text-cream/70">We have received it and will be in touch using the contact you gave us. Next, alumni vote, and Onurik builds the two most supported ideas for free.</p>
+<div class="mt-7 flex flex-col gap-3 sm:flex-row">
+<button type="button" id="ideas-another" class="ob-btn ob-btn--ghost min-h-[3rem] text-cream">Submit another idea</button>
+<a href="/works" class="ob-btn ob-btn--ink min-h-[3rem]">See what Onurik builds <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+</div>
+</div>
+</div>
+<noscript><p class="mt-4 text-cream/70">This form needs JavaScript. You can also email your idea to <a class="underline" href="mailto:hello@onurik.space">hello@onurik.space</a>.</p></noscript>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="ob-bg-ink ob-grain relative w-full overflow-hidden">
+<div class="mx-auto max-w-[1440px] px-5 pt-16 sm:px-8 md:px-12">
+<div class="flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
+<div>
+<p class="ob-letter text-3xl text-mustard md:text-4xl">Questions?</p>
+<a href="mailto:hello@onurik.space" class="ob-marker mt-2 inline-block py-2 text-xl text-cream/80 hover:text-tomato transition-colors">hello@onurik.space</a>
+</div>
+<ul data-onurik-social-footer class="flex flex-wrap gap-6 ob-mono text-[11px] uppercase tracking-[0.18em] text-cream/70" aria-label="Social links" hidden></ul>
+</div>
+<p class="ob-footer__giant ob-outline mt-12 select-none text-center text-mustard" style="--ob-outline-color:#F2A516" aria-hidden="true">Onurik</p>
+<div class="flex flex-col items-center justify-between gap-3 border-t border-white/10 py-6 ob-mono text-[10px] uppercase tracking-[0.2em] text-cream/45 md:flex-row">
+<span>© 2026 Onurik — branding, web design &amp; product studio · Nairobi, Kenya</span>
+<span>Design ✶ Build ✶ Question everything</span>
+</div>
+</div>
+</footer>
+<script type="module" src="./scripts/ideas-form.js"></script>
+<script type="module" src="./scripts/nav-close.js"></script>
+<script type="module" src="./scripts/site-social-links.js"></script>
+<script type="module" src="./scripts/vercel-analytics.js"></script>
+</body></html>

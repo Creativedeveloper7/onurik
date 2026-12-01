@@ -4,6 +4,7 @@ import { resolve } from "path";
 import { fileURLToPath } from "url";
 import { dispatchShopReceipt } from "./api/send-shop-receipt.js";
 import { confirmWalleeReturn } from "./api/confirm-walle-return.js";
+import { submitIdea } from "./api/submit-idea.js";
 
 const __dirname = fileURLToPath(new URL(".", import.meta.url));
 
@@ -167,6 +168,43 @@ function walleReturnApiPlugin(env) {
   };
 }
 
+function ideasApiPlugin(env) {
+  function ideasMiddleware(req, res, next) {
+    const url = req.url ? req.url.split("?")[0] : "";
+    if (url !== "/api/ideas") {
+      next();
+      return;
+    }
+    res.setHeader("Content-Type", "application/json");
+    if (req.method !== "POST") {
+      res.statusCode = 405;
+      res.end(JSON.stringify({ ok: false, error: "Method not allowed" }));
+      return;
+    }
+    readRequestBody(req)
+      .then(function (raw) {
+        return submitIdea(JSON.parse(raw || "{}"), { ip: req.socket.remoteAddress || "" }, env);
+      })
+      .then(function (result) {
+        res.statusCode = result.status;
+        res.end(JSON.stringify(result.body));
+      })
+      .catch(function () {
+        res.statusCode = 400;
+        res.end(JSON.stringify({ ok: false, error: "Invalid request." }));
+      });
+  }
+  return {
+    name: "onurik-ideas-api",
+    configureServer: function (server) {
+      server.middlewares.use(ideasMiddleware);
+    },
+    configurePreviewServer: function (server) {
+      server.middlewares.use(ideasMiddleware);
+    },
+  };
+}
+
 function walleDevProxyPlugin(env) {
   const target = String(
     env.VITE_WALLE_API_URL || "https://pmtlwsdythsngetkaalq.supabase.co/functions/v1/api"
@@ -233,6 +271,7 @@ const SITEMAP_STATIC = [
   { path: "/works", priority: "0.9", changefreq: "weekly" },
   { path: "/about", priority: "0.8", changefreq: "monthly" },
   { path: "/contact", priority: "0.8", changefreq: "monthly" },
+  { path: "/ideas", priority: "0.8", changefreq: "weekly" },
   { path: "/shop", priority: "0.8", changefreq: "weekly" },
   { path: "/shop/returns", priority: "0.4", changefreq: "yearly" },
 ];
@@ -328,6 +367,7 @@ export default defineConfig(function ({ mode }) {
       cleanUrlsPlugin(__dirname),
       shopReceiptApiPlugin(env),
       walleReturnApiPlugin(env),
+      ideasApiPlugin(env),
       walleDevProxyPlugin(env),
       sitemapPlugin(env),
     ],
@@ -339,6 +379,7 @@ export default defineConfig(function ({ mode }) {
           work: resolve(__dirname, "work.html"),
           about: resolve(__dirname, "about.html"),
           contact: resolve(__dirname, "contact.html"),
+          ideas: resolve(__dirname, "ideas.html"),
           admin: resolve(__dirname, "admin/index.html"),
           adminWorks: resolve(__dirname, "admin/works.html"),
           adminEnquiries: resolve(__dirname, "admin/enquiries.html"),
